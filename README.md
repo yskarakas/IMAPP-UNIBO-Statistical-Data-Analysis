@@ -23,7 +23,18 @@ My solutions to the hands-on exercises of the IMAPP course, based on the origina
 - Exercise A uses the same extended mass range [5080, 5560] MeV as Lab 1 C (`RooDataSet.read` silently drops the event at 5540.88 MeV otherwise).
 - Exercise B: in ROOT 6.40 `RooProfileLL::getVal()` is already relative to the minimum, so the profile scan uses `prof.getVal()` without subtracting `nll_min`.
 
-Run with ROOT 6.40 (Lab 1 on [CERN SWAN](https://swan.cern.ch)). Place the notebooks in `course/lab1/` or `course/lab2/` of the original repository (they read the data from `../../examples/`).
+## Lab 3 · Constraint terms and RooStats
+
+| Notebook | Topic | Key result |
+|---|---|---|
+| [`lab3_A_on_off_gaussian_constraint.ipynb`](lab3_A_on_off_gaussian_constraint.ipynb) | On/off problem: Poisson auxiliary measurement vs Gaussian constraint term with a global observable | Z₀ = 4.57 (Poisson aux) vs 4.62 (Gaussian); poor control region (n_off = 4): 3.06 vs 3.54, the Gaussian is too optimistic |
+| [`lab3_B_roostats_modelconfig_hypotest.ipynb`](lab3_B_roostats_modelconfig_hypotest.ipynb) | `RooWorkspace` + `ModelConfig`, `ProfileLikelihoodCalculator` intervals and hypothesis test | s = 13.2, 68 % [9.35, 17.71], 95 % [6.23, 22.67]; Z = 4.62 (p = 1.9·10⁻⁶) vs s/√b = 6.77, Z_A = 4.95 |
+
+*Notes:*
+- Exercise A: `sb` gets a strictly positive range (1e-6, 100), otherwise `RooGaussian` warns that its width range [-inf, inf] exceeds (0, inf).
+- Exercise B: the provided cell imported `m["pdf"]` and `m["data"]`, but `m` is never defined; the model is imported with `w.Import(pdf)` and `w.Import(data)`. The optional B5 was not done.
+
+Run with ROOT 6.40 (Lab 1 on [CERN SWAN](https://swan.cern.ch)). Place the notebooks in `course/lab1/`, `course/lab2/` or `course/lab3/` of the original repository (Labs 1–2 read the data from `../../examples/`; Lab 3 needs no data files).
 
 ## License
 
