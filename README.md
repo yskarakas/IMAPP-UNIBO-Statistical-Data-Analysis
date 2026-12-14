@@ -34,7 +34,18 @@ My solutions to the hands-on exercises of the IMAPP course, based on the origina
 - Exercise A: `sb` gets a strictly positive range (1e-6, 100), otherwise `RooGaussian` warns that its width range [-inf, inf] exceeds (0, inf).
 - Exercise B: the provided cell imported `m["pdf"]` and `m["data"]`, but `m` is never defined; the model is imported with `w.Import(pdf)` and `w.Import(data)`. The optional B5 was not done.
 
-Run with ROOT 6.40 (Lab 1 on [CERN SWAN](https://swan.cern.ch)). Place the notebooks in `course/lab1/`, `course/lab2/` or `course/lab3/` of the original repository (Labs 1–2 read the data from `../../examples/`; Lab 3 needs no data files).
+## Lab 4 · Shape model, from RooFit to HistFactory
+
+| Notebook | Topic | Key result |
+|---|---|---|
+| [`lab4_shape_model_roofit_histfactory.ipynb`](lab4_shape_model_roofit_histfactory.ipynb) | Higgs-like peak: analytic model (SR + CR + constraints, `RooSimultaneous`), RooStats calculators, then the same model from templates in HistFactory (`NormFactor`, `OverallSys`, `HistoSys`) | μ = 1.01 ± 0.25, 68 % [0.77, 1.28], Z₀ = 4.69, CLs limit 1.48 (expected 0.44); HistFactory: μ = 0.97 ± 0.25, Z₀ = 4.41, limit 1.42 |
+
+*Notes:*
+- `%jsroot off` so that the plots are stored as PNG and show on GitHub.
+- The constraint widths `sigma_eps`, `sigma_slope` get a strictly positive range (as in Lab 3), to avoid the `RooGaussian` warning. The remaining warnings come from the given cells.
+- Optional parts: the binned-fit cell is given code and was run; the finite-MC-statistics questions are answered briefly.
+
+Run with ROOT 6.40 (Lab 1 on [CERN SWAN](https://swan.cern.ch)). Place the notebooks in `course/lab1/` … `course/lab4/` of the original repository (Labs 1–2 read the data from `../../examples/`; Labs 3–4 need no data files, Lab 4 writes the HistFactory output to `results/`).
 
 ## License
 
